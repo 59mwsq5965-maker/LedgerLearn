@@ -1,0 +1,197 @@
+{
+  "id": "102019ac94f1aa97b0bb9b89148af88b4fe",
+  "version": "102019aca67b439796dba5854b16b4c7087",
+  "schema": {
+    "name": "practice_history",
+    "description": "Saves completed accounting exercises and their outcomes for premium users.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal system identifier."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "user_id",
+        "description": "Identifier of the user who completed the practice.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Links to a specific user account."
+        }
+      },
+      {
+        "name": "exercise_type",
+        "description": "The type of accounting exercise completed.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Categorizes user activity."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "JournalEntry"
+          },
+          {
+            "number": 2,
+            "value": "TAccount"
+          },
+          {
+            "number": 3,
+            "value": "FinancialStatement"
+          }
+        ]
+      },
+      {
+        "name": "pdf_file_url",
+        "description": "URL reference to the completed exercise PDF file in S3.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal content reference."
+        }
+      },
+      {
+        "name": "user_answers",
+        "description": "User's submitted answers in JSON string format.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Contains user-generated content and answers."
+        }
+      },
+      {
+        "name": "is_correct",
+        "description": "Indicates if the user's submitted answers were correct.",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "User performance data."
+        }
+      },
+      {
+        "name": "completed_at",
+        "description": "Timestamp unix string for when the exercise was completed.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Timestamp for user activity."
+        },
+        "format": "timestamp"
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "user_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "completed_at",
+          "user_id"
+        ],
+        "order": true
+      },
+      {
+        "fields": [
+          "exercise_type",
+          "user_id"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "user_id"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "task": {
+    "id": "69299347688c80819033b69c",
+    "root": "69294a61b8d36b4e5c1c00c2",
+    "project": "69294a61b8d36b4e5c1c00c1",
+    "user": "7821d3f0-7091-70fc-1f16-54283af19c6c"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

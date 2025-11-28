@@ -1,0 +1,159 @@
+{
+  "id": "102019ac94f1aa97c948d7c7783ee1d48bb",
+  "version": "102019aca67b439796dba5854b16b4c7087",
+  "schema": {
+    "name": "upload_tracking",
+    "description": "Logs individual PDF upload events to monitor usage and enforce limits.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal system identifier."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "user_id",
+        "description": "Identifier of the user who performed the upload.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Links to a specific user account."
+        }
+      },
+      {
+        "name": "upload_timestamp",
+        "description": "Timestamp unix string of when the upload occurred.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Timestamp for user activity."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "user_plan_type",
+        "description": "The user's plan type at the time of upload.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Historical data for auditing and analysis."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Core"
+          },
+          {
+            "number": 2,
+            "value": "Premium"
+          }
+        ]
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "user_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "upload_timestamp",
+          "user_id"
+        ],
+        "order": true
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "user_id"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "task": {
+    "id": "69299347688c80819033b69c",
+    "root": "69294a61b8d36b4e5c1c00c2",
+    "project": "69294a61b8d36b4e5c1c00c1",
+    "user": "7821d3f0-7091-70fc-1f16-54283af19c6c"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

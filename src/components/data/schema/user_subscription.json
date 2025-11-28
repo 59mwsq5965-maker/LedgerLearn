@@ -1,0 +1,222 @@
+{
+  "id": "102019ac94e777075058809ff43e4506bc7",
+  "version": "102019ac94e7770744a89470e65b52718e2",
+  "schema": {
+    "name": "user_subscription",
+    "description": "Tracks user subscription plans, status, and associated limits.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for each data of this entity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal system identifier."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal audit trail."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "user_id",
+        "description": "Identifier of the user associated with this subscription.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Links to a specific user account."
+        }
+      },
+      {
+        "name": "plan_type",
+        "description": "The type of subscription plan.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal business data."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Core"
+          },
+          {
+            "number": 2,
+            "value": "Premium"
+          }
+        ]
+      },
+      {
+        "name": "subscription_status",
+        "description": "The current status of the subscription.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal business data."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Active"
+          },
+          {
+            "number": 2,
+            "value": "Expired"
+          },
+          {
+            "number": 3,
+            "value": "Cancelled"
+          }
+        ]
+      },
+      {
+        "name": "start_date",
+        "description": "Timestamp unix string for when the subscription started.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal subscription management data."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "expiration_date",
+        "description": "Timestamp unix string for when the subscription expires.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal subscription management data."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "daily_upload_limit",
+        "description": "The number of uploads allowed per day.",
+        "type": 2,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal system limit parameter."
+        },
+        "numeric": "uint"
+      },
+      {
+        "name": "last_upload_timestamp",
+        "description": "Timestamp of the last upload, used for enforcing Core user limits.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal usage tracking data."
+        },
+        "nullable": true,
+        "format": "timestamp"
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "user_id"
+        ],
+        "unique": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "subscription_status"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "expiration_date"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "user_id"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "task": {
+    "id": "69294a61b8d36b4e5c1c00c2",
+    "root": "69294a61b8d36b4e5c1c00c2",
+    "project": "69294a61b8d36b4e5c1c00c1",
+    "user": "7821d3f0-7091-70fc-1f16-54283af19c6c"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}
